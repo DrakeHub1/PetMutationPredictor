@@ -1,0 +1,73 @@
+-- ✅ Pet Mutation Roller with Animation - For Executors (L7)
+-- ✅ Works in Solara / Synapse X / Electron / Delta
+
+-- Remove existing GUI if re-run
+pcall(function() game.CoreGui:FindFirstChild("MutationGui"):Destroy() end)
+
+-- 🧬 Mutation list
+local mutations = {
+    "Shiny", "Inverted", "Windy", "Frozen", "Golden",
+    "Tiny", "Mega", "IronSkin", "Radiant", "Shocked",
+    "Rainbow", "Tranquil", "Corrupted", "Fried", "Ascended"
+}
+
+-- 🔄 GUI Creation
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "MutationGui"
+
+local button = Instance.new("TextButton", gui)
+button.Name = "RollMutation"
+button.Size = UDim2.new(0, 200, 0, 50)
+button.Position = UDim2.new(0.5, -100, 0.6, 0)
+button.BackgroundColor3 = Color3.fromRGB(255, 180, 100)
+button.TextColor3 = Color3.new(0, 0, 0)
+button.TextScaled = true
+button.Text = "🎲 ROLL PET MUTATION"
+button.Font = Enum.Font.FredokaOne
+button.Active = true
+button.Selectable = true
+button.Draggable = true
+
+-- 🌀 Rolling label (animated)
+local rollingLabel = Instance.new("TextLabel", gui)
+rollingLabel.Size = UDim2.new(0, 300, 0, 50)
+rollingLabel.Position = UDim2.new(0.5, -150, 0.65, 0)
+rollingLabel.BackgroundTransparency = 1
+rollingLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+rollingLabel.TextStrokeTransparency = 0
+rollingLabel.TextScaled = true
+rollingLabel.Font = Enum.Font.GothamBold
+rollingLabel.Text = ""
+
+-- 🔁 Mutation roll function
+local function rollMutation()
+    rollingLabel.Text = "Rolling Mutation..."
+    local rollTime = 5
+    local startTime = tick()
+    local lastText = ""
+
+    while tick() - startTime < rollTime do
+        local randomMut = mutations[math.random(1, #mutations)]
+        if randomMut ~= lastText then
+            rollingLabel.Text = "🔁 " .. randomMut
+            lastText = randomMut
+        end
+        wait(0.1)
+    end
+
+    -- 🎉 Final mutation
+    local final = mutations[math.random(1, #mutations)]
+
+    rollingLabel.Text = "✅ " .. final .. " Mutation Applied!"
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "Mutation Roll Complete!";
+        Text = "You got: " .. final .. "!";
+        Duration = 5
+    })
+    print("✅ Final Mutation:", final)
+end
+
+-- 🔘 Button click action
+button.MouseButton1Click:Connect(function()
+    rollMutation()
+end)
